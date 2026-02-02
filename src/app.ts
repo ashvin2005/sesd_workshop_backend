@@ -1,6 +1,7 @@
 import express from "express";
 import { Routes } from "./utils/route.Interface";
 import { connect } from "mongoose";
+import { errorMiddleware } from "./middlewares/error.middleware";
 
 class App {
   public app: express.Application;
@@ -24,10 +25,15 @@ class App {
     routes.forEach((route) => {
       this.app.use("/", route.router);
     });
+    this.initializeErrorHandling();
   }
 
   private initializeMiddlewares() {
     this.app.use(express.json());
+  }
+
+  private initializeErrorHandling() {
+    this.app.use(errorMiddleware);
   }
 
   private async connectDatabase() {
